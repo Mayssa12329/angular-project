@@ -1,0 +1,104 @@
+{
+  "members": [
+    {
+      "CIN": 11134561,
+      "name": "John Do",
+      "type": "enseignant",
+      "createdDate": "2023-01-15",
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "CIN": 22234562,
+      "name": "Jane Smith",
+      "type": "enseignant",
+      "createdDate": "2023-02-20"
+    },
+    {
+      "id": "3",
+      "CIN": 11234567,
+      "name": "OW WOW",
+      "type": "enseignant",
+      "createdDate": "2026-02-13"
+    },
+    {
+      "CIN": 11111111,
+      "name": "HI",
+      "type": "etudiant",
+      "createdDate": "2026-02-20",
+      "id": "4"
+    }
+  ],
+  "events": [
+    {
+      "title": "Conférence sur l'Intelligence Artificielle",
+      "dateDebut": "2024-07-01T07:00:00.000Z",
+      "dateFin": "2024-07-01T15:00:00.000Z",
+      "lieu": "Amphithéâtre A",
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "title": "Atelier de Développement Web",
+      "dateDebut": "2024-07-15T10:00:00",
+      "dateFin": "2024-07-15T16:00:00",
+      "lieu": "Salle de conférence B"
+    },
+    {
+      "id": "3",
+      "title": "Séminaire sur la Cybersécurité",
+      "dateDebut": "2024-08-05T14:00:00",
+      "dateFin": "2024-08-05T18:00:00",
+      "lieu": "Amphithéâtre C"
+    },
+    {
+      "id": "4",
+      "title": "Workshop Cloud Computing",
+      "dateDebut": "2026-03-10T09:00:00",
+      "dateFin": "2026-03-10T17:00:00",
+      "lieu": "Lab Informatique"
+    },
+    {
+      "id": "5", 
+      "title": "Conférence Big Data",
+      "dateDebut": "2026-03-15T14:00:00",
+      "dateFin": "2026-03-15T18:00:00",
+      "lieu": "Amphithéâtre principale"
+    },
+    {
+      "id": "6",
+      "title": "Formation Angular & TypeScript",
+      "dateDebut": "2026-03-20T08:30:00",
+      "dateFin": "2026-03-22T17:30:00",
+      "lieu": "Salle formation"
+    },
+    {
+      "id": "7",
+      "title": "Hackathon Innovation",
+      "dateDebut": "2026-04-01T18:00:00",
+      "dateFin": "2026-04-03T18:00:00",
+      "lieu": "Campus principal"
+    },
+    {
+      "id": "8",
+      "title": "Journée Portes Ouvertes",
+      "dateDebut": "2026-04-12T09:00:00", 
+      "dateFin": "2026-04-12T16:00:00",
+      "lieu": "Hall d'accueil"
+    },
+    {
+      "id": "9",
+      "title": "Séminaire Machine Learning",
+      "dateDebut": "2026-05-05T10:00:00",
+      "dateFin": "2026-05-05T15:00:00",
+      "lieu": "Amphithéâtre B"
+    },
+    {
+      "id": "10",
+      "title": "Conférence DevOps & CI/CD",
+      "dateDebut": "2026-05-18T13:00:00",
+      "dateFin": "2026-05-18T17:00:00", 
+      "lieu": "Salle tech"
+    }
+  ]
+}

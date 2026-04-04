@@ -1,0 +1,17 @@
+<div class="confirm-dialog">
+  <h1 mat-dialog-title class="dialog-title">Are you sure?</h1>
+  
+  <div mat-dialog-content class="dialog-content">
+    <p class="subtitle">{{ data.message }}</p>
+    <p class="description">Cette action ne peut pas être annulée.</p>
+  </div>
+  
+  <div mat-dialog-actions class="dialog-actions">
+    <button mat-button (click)="onCancel()" class="cancel-btn">
+      Annuler
+    </button>
+    <button mat-raised-button color="warn" (click)="onConfirm()" class="confirm-btn">
+      Supprimer
+    </button>
+  </div>
+</div>

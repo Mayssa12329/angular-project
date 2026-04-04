@@ -1,0 +1,68 @@
+<div class="events-header">
+  <div class="header-actions">
+    <button mat-stroked-button color="primary" (click)="openAddEventDialog()" class="add-event-btn">
+      <mat-icon>add_circle_outline</mat-icon>
+      Ajout Rapide
+      <span class="mat-mdc-button-touch-target"></span>
+    </button>
+  </div>
+</div>
+
+<mat-form-field>
+  <mat-label>Filter</mat-label>
+  <input matInput (keyup)="applyFilter($event)" placeholder="Ex. conférence" #input>
+</mat-form-field>
+
+<table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+    <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="title">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header> Titre </th>
+    <td mat-cell *matCellDef="let element"> {{element.title}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="dateDebut">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header> Date Début </th>
+    <td mat-cell *matCellDef="let element"> {{element.dateDebut | date:'dd/MM/yyyy HH:mm'}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="dateFin">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header> Date Fin </th>
+    <td mat-cell *matCellDef="let element"> {{element.dateFin | date:'dd/MM/yyyy HH:mm'}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="lieu">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header> Lieu </th>
+    <td mat-cell *matCellDef="let element"> {{element.lieu}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="material-icons">
+    <th mat-header-cell *matHeaderCellDef> Action </th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-icon-button color="primary" (click)="editEvent(element)" matTooltip="Éditer">
+        <mat-icon>edit</mat-icon>
+        <span class="mat-mdc-button-touch-target"></span>
+      </button>
+      <button mat-icon-button color="warn" (click)="deleteEvent(element.id)" matTooltip="Supprimer">
+        <mat-icon>delete</mat-icon>
+        <span class="mat-mdc-button-touch-target"></span>
+      </button>
+      <button mat-icon-button color="accent" (click)="viewEvent(element)" matTooltip="Voir">
+        <mat-icon>visibility</mat-icon>
+        <span class="mat-mdc-button-touch-target"></span>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+
+  <tr class="mat-row" *matNoDataRow>
+    <td class="mat-cell" colspan="6">Aucun événement trouvé pour "{{input.value}}"</td>
+  </tr>
+</table>
+<mat-paginator #paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Sélectionnez la page des événements" showFirstLastButtons></mat-paginator>

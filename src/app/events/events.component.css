@@ -1,0 +1,57 @@
+.events-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+  padding: 10px 0;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.add-event-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-event-btn mat-icon {
+  margin-right: 0;
+}
+
+table {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.mat-column-material-icons {
+  width: 120px;
+  text-align: center;
+}
+
+.mat-cell button {
+  margin: 0 2px;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.mat-form-field-prefix mat-icon {
+  color: #666;
+  margin-right: 8px;
+}
+
+.mat-form-field-suffix button {
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+}
+
+.mat-form-field-suffix mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}

@@ -1,0 +1,41 @@
+<div class="form-container">
+  <h2>{{ pageTitle }}</h2>
+  
+  <form [formGroup]="memberForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="fill">
+      <mat-label>CIN</mat-label>
+      <input matInput placeholder="Entrez le CIN" formControlName="cin" required>
+    </mat-form-field>
+    
+    <mat-form-field appearance="fill">
+      <mat-label>Nom</mat-label>
+      <input matInput placeholder="Entrez le nom" formControlName="name" required>
+    </mat-form-field>
+    
+    <mat-form-field appearance="fill">
+      <mat-label>Type</mat-label>
+      <mat-select formControlName="type" required>
+        <mat-option value="etudiant">Etudiant</mat-option>
+        <mat-option value="enseignant">Enseignant</mat-option>
+      </mat-select>
+    </mat-form-field>
+    
+    <mat-form-field appearance="fill">
+      <mat-label>Date de création</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="createdDate" required>
+      <mat-hint>JJ/MM/AAAA</mat-hint>
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  
+    
+    <div class="button-group">
+      <button mat-raised-button color="primary" type="submit" [disabled]="!memberForm.valid">
+        {{ isEditMode ? 'Modifier' : 'Créer' }}
+      </button>
+      <button mat-raised-button routerLink="/members" type="button">
+        Retour à la liste
+      </button>
+    </div>
+  </form>
+</div>

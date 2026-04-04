@@ -1,0 +1,92 @@
+<div class="create-event-container">
+  <div class="header">
+    <h2>{{ pageTitle }}</h2>
+    <p class="subtitle">{{ isEditMode ? 'Modifiez les détails de votre événement' : 'Ajoutez les détails de votre événement' }}</p>
+  </div>
+
+  <form [formGroup]="eventForm" (ngSubmit)="onSubmit()" class="event-form" *ngIf="!(isLoading && isEditMode)">
+    <mat-card class="form-card">
+      <mat-card-content>
+        <!-- Titre -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Titre de l'événement</mat-label>
+          <input matInput formControlName="title" placeholder="Ex: Conférence sur l'IA">
+          <mat-icon matSuffix>title</mat-icon>
+          <mat-error *ngIf="title?.hasError('required') && title?.touched">
+            Le titre est requis
+          </mat-error>
+          <mat-error *ngIf="title?.hasError('minlength') && title?.touched">
+            Le titre doit contenir au moins 3 caractères
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Dates -->
+        <div class="date-section">
+          <h3>Période de l'événement</h3>
+          <div class="date-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Date de début</mat-label>
+              <input matInput [matDatepicker]="startPicker" formControlName="dateDebut">
+              <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+              <mat-datepicker #startPicker></mat-datepicker>
+              <mat-error *ngIf="dateDebut?.hasError('required') && dateDebut?.touched">
+                La date de début est requise
+              </mat-error>
+            </mat-form-field>
+
+            <div class="date-separator">
+              <mat-icon>arrow_right_alt</mat-icon>
+            </div>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Date de fin</mat-label>
+              <input matInput [matDatepicker]="endPicker" formControlName="dateFin">
+              <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+              <mat-datepicker #endPicker></mat-datepicker>
+              <mat-error *ngIf="dateFin?.hasError('required') && dateFin?.touched">
+                La date de fin est requise
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <!-- Lieu -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Lieu</mat-label>
+          <input matInput formControlName="lieu" placeholder="Ex: Amphithéâtre A">
+          <mat-icon matSuffix>location_on</mat-icon>
+          <mat-error *ngIf="lieu?.hasError('required') && lieu?.touched">
+            Le lieu est requis
+          </mat-error>
+          <mat-error *ngIf="lieu?.hasError('minlength') && lieu?.touched">
+            Le lieu doit contenir au moins 2 caractères
+          </mat-error>
+        </mat-form-field>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button mat-stroked-button type="button" (click)="onCancel()" [disabled]="isLoading">
+        <mat-icon>cancel</mat-icon>
+        Annuler
+      </button>
+      
+      <button mat-raised-button color="primary" type="submit" [disabled]="isLoading">
+        <mat-icon *ngIf="!isLoading">save</mat-icon>
+        <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+        {{ isLoading ? (isEditMode ? 'Mise à jour...' : 'Création...') : submitButtonText }}
+      </button>
+    </div>
+  </form>
+
+  <!-- Loading spinner for edit mode -->
+  <div *ngIf="isLoading && isEditMode" class="loading-container">
+    <mat-card class="form-card">
+      <mat-card-content class="loading-content">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p>Chargement des données de l'événement...</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

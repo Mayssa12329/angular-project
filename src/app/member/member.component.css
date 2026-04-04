@@ -1,0 +1,65 @@
+/* Header actions */
+.header-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+.header-actions button {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Simple and clean table styling */
+table {
+  width: 100%;
+  margin: 20px 0;
+}
+
+/* Header styling */
+.mat-header-cell {
+  background-color: #f5f5f5;
+  color: #333;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Data cell styling */
+.mat-cell {
+  text-align: center;
+  padding: 12px;
+}
+
+/* Row hover effect */
+.mat-row:hover {
+  background-color: #f9f9f9;
+}
+
+/* Button styling */
+button[mat-icon-button] {
+  margin: 0 4px;
+}
+
+/* Edit button */
+button[mat-icon-button]:first-child {
+  color: #2196F3;
+}
+
+/* Delete button */
+button[mat-icon-button]:last-child {
+  color: #f44336;
+}
+
+/* Icon hover effects */
+button[mat-icon-button]:hover {
+  background-color: rgba(0,0,0,0.04);
+}
+
+/* Table shadow */
+.mat-elevation-z8 {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+button{
+  margin-left: 650px;
+}
