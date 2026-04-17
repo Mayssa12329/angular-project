@@ -1,0 +1,81 @@
+<div class="cards-container">
+  
+  <mat-card class="dashboard-card mat-elevation-z4">
+    <mat-card-header>
+      <div mat-card-avatar>
+        <mat-icon class="card-icon" color="primary">group</mat-icon>
+      </div>
+      <mat-card-title>Membres</mat-card-title>
+      <mat-card-subtitle>Membres enregistrés</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <h1 class="card-value">{{ nbMembers }}</h1>
+    </mat-card-content>
+</mat-card> 
+  <mat-card class="dashboard-card mat-elevation-z4">
+    <mat-card-header>
+      <div mat-card-avatar>
+        <mat-icon class="card-icon" color="accent">event</mat-icon>
+      </div>
+      <mat-card-title>Événements</mat-card-title>
+      <mat-card-subtitle>Événements planifiés</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <h1 class="card-value">{{ nbEvents }}</h1>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="dashboard-card mat-elevation-z4">
+    <mat-card-header>
+      <div mat-card-avatar>
+        <mat-icon class="card-icon" color="warn">build</mat-icon>
+      </div>
+      <mat-card-title>Outils (Tools)</mat-card-title>
+      <mat-card-subtitle>Outils disponibles</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <h1 class="card-value">{{ nbTools }}</h1>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<!-- Section Graphiques avec un style plus moderne -->
+<div class="charts-container">
+  
+  <mat-card class="chart-card">
+    <mat-card-title>Statistiques par Mois</mat-card-title>
+    <div class="line-chart-wrapper">
+      <canvas baseChart
+              type="line"
+              [datasets]="chartData"
+              [labels]="chartLabels"
+              [options]="chartOptions">
+      </canvas>
+    </div>
+  </mat-card>
+
+  <mat-card class="chart-card">
+    <mat-card-title>Répartition Totale</mat-card-title>
+    <div class="pie-chart-wrapper">
+      <canvas baseChart
+              type="pie"
+              [datasets]="pieChartData"
+              [labels]="pieChartLabels"
+              [options]="pieChartOptions">
+      </canvas>
+    </div>
+  </mat-card>
+
+  <mat-card class="chart-card">
+    <mat-card-title>Lieux des Événements</mat-card-title>
+    <div class="doughnut-chart-wrapper">
+      <canvas baseChart
+              type="doughnut"
+              [datasets]="doughnutChartData"
+              [labels]="doughnutChartLabels"
+              [options]="doughnutChartOptions">
+      </canvas>
+    </div>
+  </mat-card>
+
+</div>

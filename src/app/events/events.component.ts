@@ -90,13 +90,13 @@ export class EventsComponent implements OnInit, AfterViewInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.eventService.updateEvent(result).subscribe(
+        this.eventService.addEvent(result).subscribe(
           () => {
-            console.log('Événement mis à jour avec succès');
+            console.log('Événement ajouté avec succès');
             this.fetchEvents();
           },
           (error) => {
-            console.error('Erreur lors de la mise à jour:', error);
+            console.error('Erreur lors de l\'ajout:', error);
           }
         );
       }

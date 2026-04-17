@@ -27,6 +27,20 @@
       "type": "etudiant",
       "createdDate": "2026-02-20",
       "id": "4"
+    },
+    {
+      "id": "5",
+      "CIN": 1111557,
+      "name": "MYSSA",
+      "type": "etudiant",
+      "createdDate": "2026-04-17"
+    },
+    {
+      "id": "f8q3dRZvPAE",
+      "CIN": 11167834,
+      "name": "MM",
+      "type": "etudiant",
+      "createdDate": "2026-04-17"
     }
   ],
   "events": [
@@ -59,13 +73,6 @@
       "lieu": "Lab Informatique"
     },
     {
-      "id": "5", 
-      "title": "Conférence Big Data",
-      "dateDebut": "2026-03-15T14:00:00",
-      "dateFin": "2026-03-15T18:00:00",
-      "lieu": "Amphithéâtre principale"
-    },
-    {
       "id": "6",
       "title": "Formation Angular & TypeScript",
       "dateDebut": "2026-03-20T08:30:00",
@@ -82,7 +89,7 @@
     {
       "id": "8",
       "title": "Journée Portes Ouvertes",
-      "dateDebut": "2026-04-12T09:00:00", 
+      "dateDebut": "2026-04-12T09:00:00",
       "dateFin": "2026-04-12T16:00:00",
       "lieu": "Hall d'accueil"
     },
@@ -97,8 +104,16 @@
       "id": "10",
       "title": "Conférence DevOps & CI/CD",
       "dateDebut": "2026-05-18T13:00:00",
-      "dateFin": "2026-05-18T17:00:00", 
+      "dateFin": "2026-05-18T17:00:00",
       "lieu": "Salle tech"
+    },
+    {
+      "title": "MM",
+      "dateDebut": "2026-04-09T22:00:00.000Z",
+      "dateFin": "2026-04-22T22:00:00.000Z",
+      "lieu": "sousse",
+      "id": "gekyE00-J3c"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

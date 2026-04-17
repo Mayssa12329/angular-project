@@ -13,7 +13,11 @@ export class LoginComponent {
   errorMessage: string = '';
   isLoading: boolean = false;
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(private authService: AuthService, private router: Router) {
+    if (this.authService.isUserLogged()) {
+      this.router.navigate(['/dashboard']);
+    }
+  }
 
   login(): void {
     this.errorMessage = '';
